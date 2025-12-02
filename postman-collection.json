@@ -1,0 +1,194 @@
+{
+  "info": {
+    "name": "MVC API REST - Collection",
+    "description": "Coleção de requisições para testar a API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"senha\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/MVC/public/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["MVC", "public", "api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Registro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Silva\",\n  \"email\": \"joao@example.com\",\n  \"senha\": \"senha123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/MVC/public/api/auth/registro",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["MVC", "public", "api", "auth", "registro"]
+            }
+          }
+        },
+        {
+          "name": "Verificar Token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/MVC/public/api/auth/verificar",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["MVC", "public", "api", "auth", "verificar"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ideias",
+      "item": [
+        {
+          "name": "Listar Ideias",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/MVC/public/api/ideias",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["MVC", "public", "api", "ideias"]
+            }
+          }
+        },
+        {
+          "name": "Obter Ideia",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/MVC/public/api/ideias/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["MVC", "public", "api", "ideias", "1"]
+            }
+          }
+        },
+        {
+          "name": "Criar Ideia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Minha nova ideia\",\n  \"descricao\": \"Descrição detalhada da ideia\",\n  \"status\": \"pendente\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/MVC/public/api/ideias",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["MVC", "public", "api", "ideias"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Ideia",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Título atualizado\",\n  \"descricao\": \"Nova descrição\",\n  \"status\": \"em_andamento\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/MVC/public/api/ideias/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["MVC", "public", "api", "ideias", "1"]
+            }
+          }
+        },
+        {
+          "name": "Excluir Ideia",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/MVC/public/api/ideias/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["MVC", "public", "api", "ideias", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+    "name": "mvc/api-rest",
+    "description": "API RESTful com MVC customizado e autenticação JWT",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "firebase/php-jwt": "^6.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "Generic\\": "generic/",
+            "DAO\\": "dao/",
+            "Service\\": "service/",
+            "Controller\\": "controller/"
+        }
+    }
+}
+{
+    "name": "projeto/api-votacao",
+    "description": "API RESTful com JWT e MVC",
+    "require": {
+        "firebase/php-jwt": "^6.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "generic\\": "generic/",
+            "controller\\": "controller/",
+            "model\\": "model/",
+            "dao\\": "dao/",
+            "service\\": "service/",
+            "template\\": "template/"
+        }
+    }
+}
